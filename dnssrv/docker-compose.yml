@@ -1,0 +1,10 @@
+services:
+  dnssrv:
+    build: .
+    container_name: dnssrv
+    hostname: dnssrv
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "53:53/udp"
+      - "53:53/tcp"

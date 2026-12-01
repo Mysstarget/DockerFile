@@ -1,0 +1,9 @@
+$TTL 3600
+@       IN SOA  ns1.worldskills.org. admin.wsl2025.org. (
+                2026120104 3600 900 604800 300 )
+        IN NS   ns1.worldskills.org.
+
+1       IN PTR  edge1.wsl2025.org.
+2       IN PTR  edge2.wsl2025.org.
+10      IN PTR  www.wsl2025.org.
+11      IN PTR  vpn.wsl2025.org.

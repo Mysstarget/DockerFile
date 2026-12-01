@@ -1,0 +1,24 @@
+// ===== Zone "Internet" hébergée par DNSSRV =====
+zone "worldskills.org" {
+    type master;
+    file "/etc/bind/zones/db.worldskills.org";
+};
+
+// ===== Vue PUBLIQUE de wsl2025.org (split-DNS) =====
+// La zone interne wsl2025.org (et hq./rem.) est sur HQDCSRV / REMDCSRV (MSDNS),
+// non joignables depuis Internet : DNSSRV ne publie que les IP publiques NATées.
+zone "wsl2025.org" {
+    type master;
+    file "/etc/bind/zones/db.wsl2025.org";
+};
+
+// ===== Zones inverses =====
+zone "100.168.192.in-addr.arpa" {
+    type master;
+    file "/etc/bind/zones/db.192.168.100";
+};
+
+zone "250.168.192.in-addr.arpa" {
+    type master;
+    file "/etc/bind/zones/db.192.168.250";
+};
