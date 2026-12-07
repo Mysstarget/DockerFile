@@ -1,0 +1,48 @@
+// Toutes les zones sont signées automatiquement (DNSSEC, politique "default" :
+// clé CSK ECDSAP256SHA256, signatures renouvelées par BIND).
+
+// Schéma DNS :
+//   internet  : worldskills.org        -> DNSSRV (bind, ce serveur)
+//   corporate : wsl2025.org            -> HQDCSRV (MSDNS), redirecteur vers DNSSRV 8.8.4.1
+//   HQ        : hq.wsl2025.org         -> HQDCSRV (MSDNS)
+//   remote    : rem.wsl2025.org        -> REMDCSRV (MSDNS), redirecteur vers HQDCSRV
+
+// ===== worldskills.org (site Internet) =====
+zone "worldskills.org" {
+    type primary;
+    file "/var/lib/bind/zones/db.worldskills.org";
+    dnssec-policy default;
+    inline-signing yes;
+};
+
+// ===== Vue publique de wsl2025.org =====
+// La zone interne wsl2025.org est sur HQDCSRV (MSDNS), injoignable depuis Internet :
+// ici, seulement les IP publiques (hq. et rem. ne sont pas publiés).
+zone "wsl2025.org" {
+    type primary;
+    file "/var/lib/bind/zones/db.wsl2025.org";
+    dnssec-policy default;
+    inline-signing yes;
+};
+
+// ===== Zones inverses =====
+zone "4.8.8.in-addr.arpa" {            // 8.8.4.0/24 LAN Internet
+    type primary;
+    file "/var/lib/bind/zones/db.8.8.4";
+    dnssec-policy default;
+    inline-signing yes;
+};
+
+zone "160.4.217.in-addr.arpa" {        // 217.4.160.0/29 DMZ publique HQ
+    type primary;
+    file "/var/lib/bind/zones/db.217.4.160";
+    dnssec-policy default;
+    inline-signing yes;
+};
+
+zone "157.4.191.in-addr.arpa" {        // 191.4.157.32/28 plage PI
+    type primary;
+    file "/var/lib/bind/zones/db.191.4.157";
+    dnssec-policy default;
+    inline-signing yes;
+};

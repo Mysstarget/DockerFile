@@ -1,0 +1,43 @@
+// Réseaux autorisés à utiliser DNSSRV comme résolveur
+acl "clients-autorises" {
+    127.0.0.1;
+    8.8.4.0/24;          // LAN Internet (INETSRV, INETCLT, VPNCLT, WANRTR)
+    217.4.160.0/29;      // DMZ publique HQ (HQFW, EDGE1/2)
+    191.4.157.32/28;     // plage PI (NAT des EDGE : HQDCSRV, WiFi invités)
+    91.4.222.96/30;      // lien Internet EDGE1-WANRTR
+    31.4.126.12/30;      // lien Internet EDGE2-WANRTR
+};
+
+options {
+    directory "/var/cache/bind";
+    key-directory "/var/lib/bind/keys";
+    listen-on { any; };
+    listen-on-v6 { none; };
+
+    // Sécurité
+    version "non communiquee";
+    hostname none;
+    server-id none;
+    recursion yes;
+    allow-recursion { clients-autorises; };
+    allow-query { any; };
+    allow-query-cache { clients-autorises; };
+    allow-transfer { none; };
+    allow-update { none; };
+    minimal-responses yes;
+
+    // Pas de validation DNSSEC en récursif : la maquette n'a pas accès aux vraies racines
+    dnssec-validation no;
+
+    rate-limit {
+        responses-per-second 10;
+        window 5;
+    };
+};
+
+logging {
+    channel stderr_log { stderr; severity info; print-time yes; print-category yes; };
+    category default  { stderr_log; };
+    category security { stderr_log; };
+    category dnssec   { stderr_log; };
+};

@@ -1,0 +1,15 @@
+$TTL 3600
+@       IN SOA  ns1.worldskills.org. admin.wsl2025.org. (
+                2026120702 ; serial (AAAAMMJJnn)
+                3600       ; refresh
+                900        ; retry
+                604800     ; expire
+                300 )      ; negative TTL
+        IN NS   ns1.worldskills.org.
+
+; Vue publique (plan d'adressage partie 6)
+hqfwsrv        IN A     217.4.160.1
+vpn            IN A     191.4.157.33
+webmail        IN A     191.4.157.33
+www            IN CNAME hqfwsrv.wsl2025.org.
+authentication IN CNAME hqfwsrv.wsl2025.org.

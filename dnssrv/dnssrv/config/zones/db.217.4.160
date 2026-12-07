@@ -1,0 +1,10 @@
+$TTL 3600
+@       IN SOA  ns1.worldskills.org. admin.wsl2025.org. (
+                2026120702 ; serial (AAAAMMJJnn)
+                3600       ; refresh
+                900        ; retry
+                604800     ; expire
+                300 )      ; negative TTL
+        IN NS   ns1.worldskills.org.
+
+1       IN PTR  hqfwsrv.wsl2025.org.
